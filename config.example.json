@@ -1,0 +1,16 @@
+{
+  "mcp_servers": [
+    {
+      "name": "filesystem",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+    }
+  ],
+  "web": {
+    "provider": "duckduckgo"
+  },
+  "api_keys": {
+    "serpapi": "YOUR_NON_AI_API_KEY"
+  }
+}
