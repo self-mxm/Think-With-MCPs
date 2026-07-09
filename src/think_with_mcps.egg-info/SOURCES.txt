@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/think_with_mcps/__init__.py
+src/think_with_mcps/agent.py
+src/think_with_mcps/cli.py
+src/think_with_mcps/config.py
+src/think_with_mcps/consensus.py
+src/think_with_mcps/mcp.py
+src/think_with_mcps/web.py
+src/think_with_mcps.egg-info/PKG-INFO
+src/think_with_mcps.egg-info/SOURCES.txt
+src/think_with_mcps.egg-info/dependency_links.txt
+src/think_with_mcps.egg-info/entry_points.txt
+src/think_with_mcps.egg-info/top_level.txt
+tests/test_agent.py
+tests/test_config.py
+tests/test_consensus.py
