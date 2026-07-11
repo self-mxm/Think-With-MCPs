@@ -22,6 +22,15 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(response.answer, "Unknown MCP server: filesystem")
         self.assertEqual(response.confidence, 0.0)
 
+    def test_tool_query_without_input_returns_usage(self) -> None:
+        config = AgentConfig(mcp_servers=[MCPServerConfig(name="filesystem")])
+        agent = ThinkWithMCPsAgent(config=config, mode=Mode.LITE)
+
+        response = agent.run("tool:filesystem/read_file")
+
+        self.assertEqual(response.answer, "Usage: tool:<server>/<tool> <input>")
+        self.assertEqual(response.confidence, 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
