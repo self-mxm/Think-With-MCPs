@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 
 from .agent import Mode, ThinkWithMCPsAgent, format_response
 from .config import load_config
@@ -26,16 +27,23 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> int:
+async def async_main() -> int:
     parser = build_parser()
     args = parser.parse_args()
 
     config = load_config(args.config)
     agent = ThinkWithMCPsAgent(config=config, mode=Mode(args.mode))
     query = " ".join(args.query)
-    response = agent.run(query)
-    print(format_response(response))
+    try:
+        response = await agent.run_async(query)
+        print(format_response(response))
+    finally:
+        await agent.close()
     return 0
+
+
+def main() -> int:
+    return asyncio.run(async_main())
 
 
 if __name__ == "__main__":
