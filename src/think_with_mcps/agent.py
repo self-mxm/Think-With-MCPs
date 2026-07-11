@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -31,12 +32,12 @@ class ThinkWithMCPsAgent:
         self.web = WebRetriever()
         self.mcp = MCPClientManager(config.mcp_servers)
 
-    def run(self, query: str) -> AgentResponse:
+    async def run_async(self, query: str) -> AgentResponse:
         notes: list[str] = []
         max_results = 3 if self.mode == Mode.LITE else 8
 
         if query.startswith("tool:"):
-            notes.append("Routing request to MCP tool execution placeholder.")
+            notes.append("Routing request to MCP tool execution.")
             payload = query[len("tool:") :].strip()
             parts = payload.split(maxsplit=1)
             if len(parts) < 2 or "/" not in parts[0]:
@@ -50,7 +51,7 @@ class ThinkWithMCPsAgent:
                 )
             server, tool = parts[0].split("/", maxsplit=1)
             try:
-                result = self.mcp.call_tool(server, tool, parts[1])
+                result = await self.mcp.call_tool(server, tool, parts[1])
             except ValueError as error:
                 return AgentResponse(
                     mode=self.mode,
@@ -64,13 +65,13 @@ class ThinkWithMCPsAgent:
                 mode=self.mode,
                 query=query,
                 answer=result.output,
-                confidence=0.4,
+                confidence=0.4, # Placeholder confidence, could be improved
                 sources=[],
                 notes=notes,
             )
 
         notes.append("Searching web because no AI model is used in this skeleton.")
-        results = self.web.search(query, max_results=max_results)
+        results = await self.web.search(query, max_results=max_results)
         consensus: ConsensusAnswer = choose_consensus(results)
 
         if self.mode == Mode.THINKING:
@@ -87,6 +88,8 @@ class ThinkWithMCPsAgent:
             notes=notes,
         )
 
+    async def close(self) -> None:
+        await self.mcp.close()
 
 def format_response(response: AgentResponse) -> str:
     lines = [
