@@ -9,9 +9,19 @@ description = "Terminal agent skeleton using MCP tools and web retrieval without
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+    "ruff>=0.1.0",
 
 [project.scripts]
 think-with-mcps = "think_with_mcps.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+select = ["E", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "ARG", "PT", "RET"]
+ignore = []
+
+[tool.ruff.isort]
+known-first-party = ["think_with_mcps"]
