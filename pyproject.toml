@@ -9,9 +9,18 @@ description = "Terminal agent skeleton using MCP tools and web retrieval without
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+    "mypy>=1.0.0",
 
 [project.scripts]
 think-with-mcps = "think_with_mcps.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
