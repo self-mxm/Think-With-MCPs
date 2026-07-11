@@ -1,16 +1,32 @@
 {
   "mcp_servers": [
     {
-      "name": "filesystem",
+      "name": "google-search",
       "transport": "stdio",
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+      "args": ["-y", "@modelcontextprotocol/server-google-search"]
+    },
+    {
+      "name": "memory",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    },
+    {
+      "name": "remote-server",
+      "transport": "sse",
+      "url": "https://mcp-server.example.com/sse",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
+      }
     }
   ],
   "web": {
-    "provider": "duckduckgo"
+    "search_engine": "duckduckgo",
+    "max_results": 10
   },
   "api_keys": {
-    "serpapi": "YOUR_NON_AI_API_KEY"
+    "GOOGLE_API_KEY": "your_google_api_key_here",
+    "GOOGLE_CSE_ID": "your_cse_id_here"
   }
 }
